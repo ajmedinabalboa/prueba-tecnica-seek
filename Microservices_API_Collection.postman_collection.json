@@ -1,0 +1,1233 @@
+{
+	"info": {
+		"_postman_id": "12345678-1234-1234-1234-123456789012",
+		"name": "Microservices API Collection",
+		"description": "Colección completa de APIs para el proyecto de microservicios con casos de éxito y error",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Seguridad Service",
+			"item": [
+				{
+					"name": "Auth - Login Exitoso",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 200) {",
+									"    const response = pm.response.json();",
+									"    pm.environment.set('jwt_token', response.token);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"username\": \"admin\",\n    \"password\": \"admin123\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/auth/login",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"auth",
+								"login"
+							]
+						},
+						"description": "Login exitoso que devuelve token JWT"
+					},
+					"response": [
+						{
+							"name": "Login Exitoso - 200",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"username\": \"admin\",\n    \"password\": \"admin123\"\n}"
+								},
+								"url": {
+									"raw": "http://localhost:8081/api/v1/auth/login",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8081",
+									"path": [
+										"api",
+										"v1",
+										"auth",
+										"login"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"token\": \"eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbiIsImlhdCI6MTYzMjQ4MzIwMCwiZXhwIjoxNjMyNDg2ODAwfQ.example_jwt_token\",\n    \"type\": \"Bearer\",\n    \"username\": \"admin\",\n    \"roles\": [\"ADMIN\"]\n}"
+						}
+					]
+				},
+				{
+					"name": "Auth - Login Credenciales Inválidas",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"username\": \"admin\",\n    \"password\": \"wrong_password\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/auth/login",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"auth",
+								"login"
+							]
+						},
+						"description": "Login con credenciales inválidas"
+					},
+					"response": [
+						{
+							"name": "Credenciales Inválidas - 401",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"username\": \"admin\",\n    \"password\": \"wrong_password\"\n}"
+								},
+								"url": {
+									"raw": "http://localhost:8081/api/v1/auth/login",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8081",
+									"path": [
+										"api",
+										"v1",
+										"auth",
+										"login"
+									]
+								}
+							},
+							"status": "Unauthorized",
+							"code": 401,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"timestamp\": \"2025-09-21T22:15:30\",\n    \"status\": 401,\n    \"error\": \"Unauthorized\",\n    \"message\": \"Credenciales inválidas\",\n    \"path\": \"/api/v1/auth/login\"\n}"
+						}
+					]
+				},
+				{
+					"name": "Auth - Login Datos Inválidos",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"username\": \"\",\n    \"password\": \"\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/auth/login",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"auth",
+								"login"
+							]
+						},
+						"description": "Login con datos de entrada inválidos"
+					},
+					"response": [
+						{
+							"name": "Datos Inválidos - 422",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"username\": \"\",\n    \"password\": \"\"\n}"
+								},
+								"url": {
+									"raw": "http://localhost:8081/api/v1/auth/login",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8081",
+									"path": [
+										"api",
+										"v1",
+										"auth",
+										"login"
+									]
+								}
+							},
+							"status": "Unprocessable Entity",
+							"code": 422,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"timestamp\": \"2025-09-21T22:15:30\",\n    \"status\": 422,\n    \"error\": \"Unprocessable Entity\",\n    \"message\": \"Datos de entrada inválidos\",\n    \"errors\": {\n        \"username\": \"Username no puede estar vacío\",\n        \"password\": \"Password no puede estar vacío\"\n    },\n    \"path\": \"/api/v1/auth/login\"\n}"
+						}
+					]
+				},
+				{
+					"name": "Auth - Validar Token Exitoso",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"token\": \"{{jwt_token}}\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/auth/validate",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"auth",
+								"validate"
+							]
+						},
+						"description": "Validación exitosa de token JWT"
+					},
+					"response": [
+						{
+							"name": "Token Válido - 200",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"token\": \"eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbiIsImlhdCI6MTYzMjQ4MzIwMCwiZXhwIjoxNjMyNDg2ODAwfQ.example_jwt_token\"\n}"
+								},
+								"url": {
+									"raw": "http://localhost:8081/api/v1/auth/validate",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8081",
+									"path": [
+										"api",
+										"v1",
+										"auth",
+										"validate"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"valid\": true,\n    \"username\": \"admin\",\n    \"roles\": [\"ADMIN\"]\n}"
+						}
+					]
+				},
+				{
+					"name": "Auth - Error Interno Servidor",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"username\": \"admin\",\n    \"password\": \"admin123\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url_down}}/api/v1/auth/login",
+							"host": [
+								"{{base_url_down}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"auth",
+								"login"
+							]
+						},
+						"description": "Simula error interno del servidor"
+					},
+					"response": [
+						{
+							"name": "Error Interno - 500",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"username\": \"admin\",\n    \"password\": \"admin123\"\n}"
+								},
+								"url": {
+									"raw": "http://localhost:9999/api/v1/auth/login",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "9999",
+									"path": [
+										"api",
+										"v1",
+										"auth",
+										"login"
+									]
+								}
+							},
+							"status": "Internal Server Error",
+							"code": 500,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"timestamp\": \"2025-09-21T22:15:30\",\n    \"status\": 500,\n    \"error\": \"Internal Server Error\",\n    \"message\": \"Error interno del servidor\",\n    \"path\": \"/api/v1/auth/login\"\n}"
+						}
+					]
+				}
+			],
+			"description": "Endpoints del servicio de seguridad y autenticación"
+		},
+		{
+			"name": "Cliente Service",
+			"item": [
+				{
+					"name": "Registrar Cliente Exitoso",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwt_token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"nombre\": \"Juan\",\n    \"apellido\": \"Pérez\",\n    \"edad\": 30,\n    \"fechaNacimiento\": \"1995-03-15\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/clientes",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"clientes"
+							]
+						},
+						"description": "Registro exitoso de un nuevo cliente"
+					},
+					"response": [
+						{
+							"name": "Cliente Registrado - 200",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbiIsImlhdCI6MTYzMjQ4MzIwMCwiZXhwIjoxNjMyNDg2ODAwfQ.example_jwt_token"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"nombre\": \"Juan\",\n    \"apellido\": \"Pérez\",\n    \"edad\": 30,\n    \"fechaNacimiento\": \"1995-03-15\"\n}"
+								},
+								"url": {
+									"raw": "http://localhost:8082/api/v1/clientes",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8082",
+									"path": [
+										"api",
+										"v1",
+										"clientes"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"id\": 1,\n    \"nombre\": \"Juan\",\n    \"apellido\": \"Pérez\",\n    \"edad\": 30,\n    \"fechaNacimiento\": \"1995-03-15\",\n    \"fechaProbableMuerte\": \"2065-03-15\"\n}"
+						}
+					]
+				},
+				{
+					"name": "Registrar Cliente Sin Autorización",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"nombre\": \"Juan\",\n    \"apellido\": \"Pérez\",\n    \"edad\": 30,\n    \"fechaNacimiento\": \"1995-03-15\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/clientes",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"clientes"
+							]
+						},
+						"description": "Intento de registro sin token de autorización"
+					},
+					"response": [
+						{
+							"name": "Sin Autorización - 401",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"nombre\": \"Juan\",\n    \"apellido\": \"Pérez\",\n    \"edad\": 30,\n    \"fechaNacimiento\": \"1995-03-15\"\n}"
+								},
+								"url": {
+									"raw": "http://localhost:8082/api/v1/clientes",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8082",
+									"path": [
+										"api",
+										"v1",
+										"clientes"
+									]
+								}
+							},
+							"status": "Unauthorized",
+							"code": 401,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"timestamp\": \"2025-09-21T22:15:30\",\n    \"status\": 401,\n    \"error\": \"Unauthorized\",\n    \"message\": \"Token de acceso requerido\",\n    \"path\": \"/api/v1/clientes\"\n}"
+						}
+					]
+				},
+				{
+					"name": "Registrar Cliente Datos Inválidos",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwt_token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"nombre\": \"\",\n    \"apellido\": \"\",\n    \"edad\": -5,\n    \"fechaNacimiento\": \"2030-12-31\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/clientes",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"clientes"
+							]
+						},
+						"description": "Registro con datos inválidos (validaciones de negocio)"
+					},
+					"response": [
+						{
+							"name": "Datos Inválidos - 422",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbiIsImlhdCI6MTYzMjQ4MzIwMCwiZXhwIjoxNjMyNDg2ODAwfQ.example_jwt_token"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"nombre\": \"\",\n    \"apellido\": \"\",\n    \"edad\": -5,\n    \"fechaNacimiento\": \"2030-12-31\"\n}"
+								},
+								"url": {
+									"raw": "http://localhost:8082/api/v1/clientes",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8082",
+									"path": [
+										"api",
+										"v1",
+										"clientes"
+									]
+								}
+							},
+							"status": "Unprocessable Entity",
+							"code": 422,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"timestamp\": \"2025-09-21T22:15:30\",\n    \"status\": 422,\n    \"error\": \"Unprocessable Entity\",\n    \"message\": \"Errores de validación\",\n    \"errors\": {\n        \"nombre\": \"Nombre no puede estar vacío\",\n        \"apellido\": \"Apellido no puede estar vacío\",\n        \"edad\": \"Edad debe ser mayor a 0\",\n        \"fechaNacimiento\": \"Fecha de nacimiento no puede ser futura\"\n    },\n    \"path\": \"/api/v1/clientes\"\n}"
+						}
+					]
+				},
+				{
+					"name": "Listar Clientes Exitoso",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwt_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/clientes",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"clientes"
+							]
+						},
+						"description": "Listado exitoso de todos los clientes"
+					},
+					"response": [
+						{
+							"name": "Lista de Clientes - 200",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbiIsImlhdCI6MTYzMjQ4MzIwMCwiZXhwIjoxNjMyNDg2ODAwfQ.example_jwt_token"
+									}
+								],
+								"url": {
+									"raw": "http://localhost:8082/api/v1/clientes",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8082",
+									"path": [
+										"api",
+										"v1",
+										"clientes"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "[\n    {\n        \"id\": 1,\n        \"nombre\": \"Juan\",\n        \"apellido\": \"Pérez\",\n        \"edad\": 30,\n        \"fechaNacimiento\": \"1995-03-15\",\n        \"fechaProbableMuerte\": \"2065-03-15\"\n    },\n    {\n        \"id\": 2,\n        \"nombre\": \"María\",\n        \"apellido\": \"González\",\n        \"edad\": 25,\n        \"fechaNacimiento\": \"2000-07-20\",\n        \"fechaProbableMuerte\": \"2070-07-20\"\n    }\n]"
+						}
+					]
+				},
+				{
+					"name": "Listar Clientes Sin Autorización",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/v1/clientes",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"clientes"
+							]
+						},
+						"description": "Intento de listar clientes sin autorización"
+					},
+					"response": [
+						{
+							"name": "Sin Autorización - 401",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:8082/api/v1/clientes",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8082",
+									"path": [
+										"api",
+										"v1",
+										"clientes"
+									]
+								}
+							},
+							"status": "Unauthorized",
+							"code": 401,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"timestamp\": \"2025-09-21T22:15:30\",\n    \"status\": 401,\n    \"error\": \"Unauthorized\",\n    \"message\": \"Token de acceso requerido\",\n    \"path\": \"/api/v1/clientes\"\n}"
+						}
+					]
+				},
+				{
+					"name": "Obtener Métricas Exitoso",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwt_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/clientes/metricas",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"clientes",
+								"metricas"
+							]
+						},
+						"description": "Obtención exitosa de métricas estadísticas"
+					},
+					"response": [
+						{
+							"name": "Métricas Calculadas - 200",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbiIsImlhdCI6MTYzMjQ4MzIwMCwiZXhwIjoxNjMyNDg2ODAwfQ.example_jwt_token"
+									}
+								],
+								"url": {
+									"raw": "http://localhost:8082/api/v1/clientes/metricas",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8082",
+									"path": [
+										"api",
+										"v1",
+										"clientes",
+										"metricas"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"promedioEdad\": 27.5,\n    \"desviacionEstandar\": 3.54,\n    \"totalClientes\": 2,\n    \"edadMinima\": 25,\n    \"edadMaxima\": 30\n}"
+						}
+					]
+				},
+				{
+					"name": "Obtener Métricas Sin Clientes",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwt_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url_empty}}/api/v1/clientes/metricas",
+							"host": [
+								"{{base_url_empty}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"clientes",
+								"metricas"
+							]
+						},
+						"description": "Intento de obtener métricas cuando no hay clientes registrados"
+					},
+					"response": [
+						{
+							"name": "Sin Clientes Registrados - 422",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbiIsImlhdCI6MTYzMjQ4MzIwMCwiZXhwIjoxNjMyNDg2ODAwfQ.example_jwt_token"
+									}
+								],
+								"url": {
+									"raw": "http://localhost:8082/api/v1/clientes/metricas",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8082",
+									"path": [
+										"api",
+										"v1",
+										"clientes",
+										"metricas"
+									]
+								}
+							},
+							"status": "Unprocessable Entity",
+							"code": 422,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"timestamp\": \"2025-09-21T22:15:30\",\n    \"status\": 422,\n    \"error\": \"Unprocessable Entity\",\n    \"message\": \"No hay clientes registrados para calcular métricas\",\n    \"path\": \"/api/v1/clientes/metricas\"\n}"
+						}
+					]
+				},
+				{
+					"name": "Error Interno Servidor Cliente",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwt_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url_down}}/api/v1/clientes",
+							"host": [
+								"{{base_url_down}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"clientes"
+							]
+						},
+						"description": "Simula error interno del servidor"
+					},
+					"response": [
+						{
+							"name": "Error Interno - 500",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbiIsImlhdCI6MTYzMjQ4MzIwMCwiZXhwIjoxNjMyNDg2ODAwfQ.example_jwt_token"
+									}
+								],
+								"url": {
+									"raw": "http://localhost:9999/api/v1/clientes",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "9999",
+									"path": [
+										"api",
+										"v1",
+										"clientes"
+									]
+								}
+							},
+							"status": "Internal Server Error",
+							"code": 500,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"timestamp\": \"2025-09-21T22:15:30\",\n    \"status\": 500,\n    \"error\": \"Internal Server Error\",\n    \"message\": \"Error interno del servidor\",\n    \"path\": \"/api/v1/clientes\"\n}"
+						}
+					]
+				}
+			],
+			"description": "Endpoints del servicio de gestión de clientes"
+		},
+		{
+			"name": "API Gateway Routes",
+			"item": [
+				{
+					"name": "Gateway - Login via Gateway",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 200) {",
+									"    const response = pm.response.json();",
+									"    pm.environment.set('jwt_token', response.token);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"username\": \"admin\",\n    \"password\": \"admin123\"\n}"
+						},
+						"url": {
+							"raw": "{{gateway_url}}/auth/login",
+							"host": [
+								"{{gateway_url}}"
+							],
+							"path": [
+								"auth",
+								"login"
+							]
+						},
+						"description": "Login a través del API Gateway"
+					},
+					"response": [
+						{
+							"name": "Login via Gateway - 200",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"username\": \"admin\",\n    \"password\": \"admin123\"\n}"
+								},
+								"url": {
+									"raw": "http://localhost:8080/auth/login",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8080",
+									"path": [
+										"auth",
+										"login"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"token\": \"eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbiIsImlhdCI6MTYzMjQ4MzIwMCwiZXhwIjoxNjMyNDg2ODAwfQ.example_jwt_token\",\n    \"type\": \"Bearer\",\n    \"username\": \"admin\",\n    \"roles\": [\"ADMIN\"]\n}"
+						}
+					]
+				},
+				{
+					"name": "Gateway - Registrar Cliente via Gateway",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwt_token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"nombre\": \"Ana\",\n    \"apellido\": \"García\",\n    \"edad\": 28,\n    \"fechaNacimiento\": \"1997-08-10\"\n}"
+						},
+						"url": {
+							"raw": "{{gateway_url}}/clientes",
+							"host": [
+								"{{gateway_url}}"
+							],
+							"path": [
+								"clientes"
+							]
+						},
+						"description": "Registro de cliente a través del API Gateway"
+					},
+					"response": [
+						{
+							"name": "Cliente via Gateway - 200",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbiIsImlhdCI6MTYzMjQ4MzIwMCwiZXhwIjoxNjMyNDg2ODAwfQ.example_jwt_token"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"nombre\": \"Ana\",\n    \"apellido\": \"García\",\n    \"edad\": 28,\n    \"fechaNacimiento\": \"1997-08-10\"\n}"
+								},
+								"url": {
+									"raw": "http://localhost:8080/clientes",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8080",
+									"path": [
+										"clientes"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"id\": 3,\n    \"nombre\": \"Ana\",\n    \"apellido\": \"García\",\n    \"edad\": 28,\n    \"fechaNacimiento\": \"1997-08-10\",\n    \"fechaProbableMuerte\": \"2067-08-10\"\n}"
+						}
+					]
+				},
+				{
+					"name": "Gateway - Swagger UI",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{gateway_url}}/swagger-ui.html",
+							"host": [
+								"{{gateway_url}}"
+							],
+							"path": [
+								"swagger-ui.html"
+							]
+						},
+						"description": "Acceso a la documentación Swagger unificada"
+					},
+					"response": [
+						{
+							"name": "Swagger UI - 200",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:8080/swagger-ui.html",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8080",
+									"path": [
+										"swagger-ui.html"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "html",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "text/html"
+								}
+							],
+							"cookie": [],
+							"body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <title>Swagger UI</title>\n    <!-- Swagger UI content -->\n</head>\n<body>\n    <!-- Swagger UI interface -->\n</body>\n</html>"
+						}
+					]
+				},
+				{
+					"name": "Gateway - Health Check",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{gateway_url}}/actuator/health",
+							"host": [
+								"{{gateway_url}}"
+							],
+							"path": [
+								"actuator",
+								"health"
+							]
+						},
+						"description": "Health check del API Gateway"
+					},
+					"response": [
+						{
+							"name": "Gateway Health - 200",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:8080/actuator/health",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8080",
+									"path": [
+										"actuator",
+										"health"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"status\": \"UP\",\n    \"components\": {\n        \"gateway\": {\n            \"status\": \"UP\"\n        },\n        \"diskSpace\": {\n            \"status\": \"UP\",\n            \"details\": {\n                \"total\": 499963174912,\n                \"free\": 145422475264,\n                \"threshold\": 10485760,\n                \"exists\": true\n            }\n        }\n    }\n}"
+						}
+					]
+				}
+			],
+			"description": "Endpoints a través del API Gateway"
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8081",
+			"type": "string"
+		},
+		{
+			"key": "base_url_down",
+			"value": "http://localhost:9999",
+			"type": "string"
+		},
+		{
+			"key": "base_url_empty",
+			"value": "http://localhost:8082",
+			"type": "string"
+		},
+		{
+			"key": "gateway_url",
+			"value": "http://localhost:8080",
+			"type": "string"
+		},
+		{
+			"key": "jwt_token",
+			"value": "",
+			"type": "string"
+		}
+	]
+}

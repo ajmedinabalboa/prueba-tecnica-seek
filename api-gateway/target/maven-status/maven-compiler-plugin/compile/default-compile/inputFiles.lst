@@ -1,0 +1,4 @@
+d:\prueba-tecnica\api-gateway\src\main\java\com\microservice\gateway\ApiGatewayApplication.java
+d:\prueba-tecnica\api-gateway\src\main\java\com\microservice\gateway\config\OpenApiConfig.java
+d:\prueba-tecnica\api-gateway\src\main\java\com\microservice\gateway\controller\OpenApiController.java
+d:\prueba-tecnica\api-gateway\src\main\java\com\microservice\gateway\filter\RequestLoggingFilter.java

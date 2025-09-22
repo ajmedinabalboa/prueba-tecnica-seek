@@ -1,0 +1,112 @@
+spring:
+  application:
+    name: api-gateway
+  
+  cloud:
+    gateway:
+      # Configuración global de CORS
+      globalcors:
+        corsConfigurations:
+          '[/**]':
+            allowedOrigins: 
+              - "http://localhost:3000"
+              - "http://localhost:8080"
+            allowedMethods:
+              - GET
+              - POST
+              - PUT
+              - DELETE
+              - PATCH
+              - OPTIONS
+            allowedHeaders: "*"
+            allowCredentials: true
+
+      # Definición de rutas
+      routes:
+        # Ruta simple para la documentación OpenAPI del servicio de seguridad
+        - id: seguridad-service-openapi
+          uri: ${microservices.seguridad-service.url}
+          predicates:
+            - Path=/seguridad-docs/**
+          filters:
+            - StripPrefix=1
+            - RewritePath=/v3/api-docs, /api/v1/v3/api-docs
+        
+        # Ruta para la documentación OpenAPI del servicio de clientes
+        - id: cliente-service-openapi
+          uri: ${microservices.cliente-service.url}
+          predicates:
+            - Path=/cliente-docs/**
+          filters:
+            - StripPrefix=1
+            - RewritePath=/v3/api-docs, /api/v1/v3/api-docs
+            
+        # Ruta para el microservicio de seguridad
+        - id: seguridad-service
+          uri: ${microservices.seguridad-service.url}
+          predicates:
+            - Path=/seguridad/**
+          filters:
+            - StripPrefix=1
+        
+        # Ruta para el microservicio de clientes
+        - id: cliente-service
+          uri: ${microservices.cliente-service.url}
+          predicates:
+            - Path=/clientes/**
+          filters:
+            - StripPrefix=1
+
+      # Configuración de discovery
+      discovery:
+        locator:
+          enabled: false
+
+# Configuración del servidor
+server:
+  port: 8080
+
+# Configuración de microservicios
+microservices:
+  seguridad-service:
+    url: http://localhost:8081
+    api-docs: ${microservices.seguridad-service.url}/api/v1/v3/api-docs
+  cliente-service:
+    url: http://localhost:8082
+    api-docs: ${microservices.cliente-service.url}/api/v1/v3/api-docs
+
+# Configuración de logging
+logging:
+  level:
+    com.microservice.gateway: DEBUG
+    org.springframework.cloud.gateway: DEBUG
+    org.springframework.web: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
+
+# Configuración de management endpoints
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,gateway
+  endpoint:
+    health:
+      show-details: always
+
+# Configuración de SpringDoc para Swagger
+springdoc:
+  swagger-ui:
+    enabled: true
+    path: /swagger-ui.html
+    config-url: /v3/api-docs/swagger-config
+    urls:
+      - url: /seguridad-docs/v3/api-docs
+        name: Seguridad Service
+        primaryName: Seguridad Service
+      - url: /cliente-docs/v3/api-docs
+        name: Cliente Service
+        primaryName: Cliente Service
+  api-docs:
+    enabled: true
+  show-actuator: false
